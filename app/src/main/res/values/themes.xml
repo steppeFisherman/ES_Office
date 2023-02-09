@@ -31,8 +31,8 @@
     <style name="rv_main_container">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">@dimen/size_12</item>
-        <item name="android:layout_marginEnd">@dimen/size_12</item>
+        <item name="android:layout_marginStart">@dimen/size_10</item>
+        <item name="android:layout_marginEnd">@dimen/size_10</item>
         <item name="android:layout_marginTop">@dimen/size_4</item>
         <item name="android:paddingTop">@dimen/size_8</item>
         <item name="android:paddingBottom">@dimen/size_8</item>
@@ -66,8 +66,7 @@
     <style name="rv_main_txt_id">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginEnd">@dimen/size_8</item>
-        <item name="android:layout_marginStart">@dimen/size_8</item>
+        <item name="android:layout_marginEnd">@dimen/size_4</item>
         <item name="android:textSize">@dimen/text_size_14</item>
         <item name="android:textColor">@color/blue_text_color_selector_id</item>
         <item name="android:fontFamily">sans-serif-smallcaps</item>
@@ -97,5 +96,14 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/margin_16dp</item>
         <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- UserPhotoDialogTheme -->
+    <style name="userPhotoDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/bottomSheetStyle</item>
+    </style>
+
+    <style name="bottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
     </style>
 </resources>

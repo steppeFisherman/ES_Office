@@ -5,12 +5,24 @@
     android:id="@+id/container_main"
     style="@style/rv_main_container">
 
-    <TextView
-        android:id="@+id/txt_id_main"
-        style="@style/rv_main_txt_id"
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/person_img"
+        android:layout_width="@dimen/size_48"
+        android:layout_height="@dimen/size_48"
+        android:elevation="@dimen/card_elevation_zero"
+        android:outlineProvider="bounds"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CircularBorder"
+        android:src="@drawable/inset_holder_camera"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ContentDescription,MissingConstraints" />
+
+    <TextView
+        android:id="@+id/txt_id_main"
+        style="@style/rv_main_txt_id"
+        app:layout_constraintBottom_toBottomOf="@+id/person_img"
+        app:layout_constraintStart_toStartOf="@id/innerGuideline"
         tools:text="id" />
 
     <TextView
@@ -20,7 +32,6 @@
         android:fontFamily="casual"
         android:textColor="@color/black_textView"
         android:textSize="@dimen/text_size_16"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="@id/innerGuideline"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Title" />
@@ -30,7 +41,7 @@
         style="@style/rv_main_txt_phone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/txt_name_main"
+        app:layout_constraintTop_toTopOf="parent"
         tools:text="phone" />
 
     <androidx.constraintlayout.widget.Guideline
@@ -38,6 +49,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.1" />
+        app:layout_constraintGuide_percent="0.15" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

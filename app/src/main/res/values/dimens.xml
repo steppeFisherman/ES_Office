@@ -16,6 +16,7 @@
     <dimen name="size_64">64dp</dimen>
     <dimen name="size_96">96dp</dimen>
     <dimen name="size_128">128dp</dimen>
+    <dimen name="card_elevation_zero">0dp</dimen>
 
     <!-- TextView -->
     <dimen name="text_size_1">1sp</dimen>

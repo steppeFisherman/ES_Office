@@ -47,7 +47,7 @@ class LocationFragment : BaseFragment<FragmentLocationBinding>() {
 
             override fun toLocation(user: DataUi) {
                 val intent = Intent(requireContext(), MapsActivity::class.java)
-                intent.putExtra("user", user)
+                intent.putExtra(USER, user)
                 startActivity(intent)
             }
         })
@@ -72,5 +72,9 @@ class LocationFragment : BaseFragment<FragmentLocationBinding>() {
                 5 -> view.snackLong(R.string.generic_exception_message)
             }
         }
+    }
+
+    companion object{
+        const val USER = "user"
     }
 }

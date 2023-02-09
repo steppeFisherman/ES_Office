@@ -10,6 +10,7 @@
         style="@style/rv_main_txt_id"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/innerGuideline"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="id" />
 
@@ -50,22 +51,22 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:fontFamily="casual"
-        app:layout_constraintEnd_toStartOf="@id/btn_location_late"
+        app:layout_constraintEnd_toEndOf="@id/txt_phone_late"
         app:layout_constraintStart_toStartOf="@id/innerGuideline"
         app:layout_constraintTop_toBottomOf="@id/txt_name_late"
         tools:text="Location" />
 
-    <ImageButton
-        android:id="@+id/btn_location_late"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:layout_marginEnd="@dimen/size_8"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:src="@drawable/ic_location_blue"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/txt_address_late"
-        tools:ignore="ContentDescription,SpeakableTextPresentCheck" />
+<!--    <ImageButton-->
+<!--        android:id="@+id/btn_location_late"-->
+<!--        android:layout_width="44dp"-->
+<!--        android:layout_height="44dp"-->
+<!--        android:layout_marginEnd="@dimen/size_8"-->
+<!--        android:background="?attr/selectableItemBackgroundBorderless"-->
+<!--        android:src="@drawable/ic_location_blue"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintTop_toTopOf="@+id/txt_address_late"-->
+<!--        tools:ignore="ContentDescription,SpeakableTextPresentCheck" />-->
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/innerGuideline"

@@ -1,8 +1,10 @@
 package com.example.eshccheck.utils.firebase
 
 import com.google.firebase.database.DatabaseReference
+import com.google.firebase.storage.FirebaseStorage
 
 lateinit var REF_DATABASE_ROOT: DatabaseReference
+lateinit var REF_STORAGE: FirebaseStorage
 
 const val NODE_USERS = "users"
 const val CHILD_ID = "id"

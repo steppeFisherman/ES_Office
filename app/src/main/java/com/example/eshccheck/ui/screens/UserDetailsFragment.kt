@@ -35,7 +35,7 @@ class UserDetailsFragment : BaseFragment<FragmentUserDetailsBinding>() {
         super.onViewCreated(view, savedInstanceState)
 
         snack = Snackbar.make(view, "", Snackbar.LENGTH_INDEFINITE)
-        val user = arguments?.get("userDetails") as DataUi
+        val user = arguments?.get(MainFragment.USER_DETAILS) as DataUi
         binding.fragmentUserToolbar.setupWithNavController(findNavController())
         binding.fragmentUserToolbar.title = user.fullName
 
@@ -51,7 +51,7 @@ class UserDetailsFragment : BaseFragment<FragmentUserDetailsBinding>() {
 
             override fun toLocation(user: DataUi) {
                 val intent = Intent(requireContext(), MapsActivity::class.java)
-                intent.putExtra("user", user)
+                intent.putExtra(USER, user)
                 startActivity(intent)
             }
         })
@@ -76,5 +76,9 @@ class UserDetailsFragment : BaseFragment<FragmentUserDetailsBinding>() {
                 5 -> view.snackLong(R.string.generic_exception_message)
             }
         }
+    }
+
+    companion object{
+        const val USER = "user"
     }
 }

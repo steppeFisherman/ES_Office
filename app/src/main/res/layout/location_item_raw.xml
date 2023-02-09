@@ -10,6 +10,7 @@
         style="@style/rv_main_txt_id"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/innerGuideline"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="id" />
 

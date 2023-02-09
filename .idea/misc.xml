@@ -48,6 +48,23 @@
         <entry key="..\:/Users/redfo/AndroidStudioProjects/EshcCheck/app/src/main/res/menu/fragment_main_toolbar_menu.xml" value="0.22" />
         <entry key="..\:/Users/redfo/AndroidStudioProjects/EshcCheck/app/src/main/res/menu/fragment_user_details_toolbar_menu.xml" value="0.5192708333333333" />
         <entry key="..\:/Users/redfo/AndroidStudioProjects/EshcCheck/app/src/main/res/menu/menu_bottom_navigation.xml" value="0.1546875" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/drawable-v24/inset_holder_camera.xml" value="0.204" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/activity_main.xml" value="0.38405797101449274" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/comment_item_raw.xml" value="0.33" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/fragment_alarm.xml" value="0.30480072463768115" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/fragment_late_users.xml" value="0.30480072463768115" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/fragment_location.xml" value="0.30480072463768115" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/fragment_main.xml" value="0.25151362260343085" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/fragment_user_photo.xml" value="0.34782608695652173" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/late_user_rv_item_raw.xml" value="0.25" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/location_item_raw.xml" value="0.30480072463768115" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/main_rv_item_raw.xml" value="0.25" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/layout/notification.xml" value="0.30480072463768115" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/menu/fragment_alarm_toolbar_menu.xml" value="0.33" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/menu/fragment_location_toolbar_menu.xml" value="0.5036458333333333" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/menu/fragment_main_toolbar_menu.xml" value="0.25" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/menu/fragment_user_details_toolbar_menu.xml" value="0.5036458333333333" />
+        <entry key="..\:/Users/redfo/AndroidStudioProjects/Eshc_Office/app/src/main/res/menu/menu_bottom_navigation.xml" value="0.25" />
       </map>
     </option>
   </component>

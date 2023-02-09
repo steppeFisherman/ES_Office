@@ -56,17 +56,21 @@ interface CloudSource {
         }
 
         override suspend fun listenUsers() {
-            REF_DATABASE_ROOT.child(NODE_USERS)
-                .addChildEventListener(SnapShotChildListener { dataSnapshot ->
-                    if (dataSnapshot.exists()) {
-                        val dataCloud = dataSnapshot.getValue(DataCloud::class.java) ?: DataCloud()
-                        val dataCache = mapperCloudToCache.mapCloudToCache(dataCloud)
-                        if (dataCache.comment.isNotBlank()) {
-                            dispatchers.launchIO(scope = scope) { appDao.insertItem(dataCache) }
+            try {
+                REF_DATABASE_ROOT.child(NODE_USERS)
+                    .addChildEventListener(SnapShotChildListener { dataSnapshot ->
+                        if (dataSnapshot.exists()) {
+                            val dataCloud =
+                                dataSnapshot.getValue(DataCloud::class.java) ?: DataCloud()
+                            val dataCache = mapperCloudToCache.mapCloudToCache(dataCloud)
+                            if (dataCache.comment.isNotBlank()) {
+                                dispatchers.launchIO(scope = scope) { appDao.insertItem(dataCache) }
+                            }
                         }
-                    }
-                })
+                    })
+            } catch (e: Exception) {}
         }
     }
 }
+
 

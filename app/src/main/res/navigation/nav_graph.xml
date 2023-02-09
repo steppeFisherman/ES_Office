@@ -16,6 +16,11 @@
             app:launchSingleTop="true"
             app:popUpTo="@id/alarmFragment"
             app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_mainFragment_to_userPhotoFragment"
+            app:destination="@id/userPhotoFragment"
+            app:popUpTo="@id/userPhotoFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -51,4 +56,9 @@
         android:name="com.example.eshccheck.ui.screens.LateUsersFragment"
         android:label="@string/late"
         tools:layout="@layout/fragment_late_users" />
+    <dialog
+        android:id="@+id/userPhotoFragment"
+        android:name="com.example.eshccheck.ui.screens.UserPhotoFragment"
+        android:label="UserPhotoFragment"
+        tools:layout="@layout/fragment_user_photo"/>
 </navigation>

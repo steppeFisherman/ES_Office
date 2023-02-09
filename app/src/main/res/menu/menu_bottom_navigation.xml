@@ -5,25 +5,24 @@
     <item
         android:id="@+id/mainFragment"
         android:icon="@drawable/ic_window"
-        android:title=""
+        android:title="@string/main_title"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/historyFragment"
         android:icon="@drawable/ic_history"
-        android:title=""
+        android:title="@string/location_title"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/alarmFragment"
         android:icon="@drawable/ic_panic"
-        android:title=""
+        android:title="@string/alarm_title"
         app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/lateUsersFragment"
         android:icon="@drawable/ic_late"
-        android:title=""
+        android:title="@string/late_title"
         app:showAsAction="ifRoom" />
-
 </menu>

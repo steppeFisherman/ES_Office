@@ -27,13 +27,18 @@ import com.example.eshccheck.utils.SnackBuilder
 import com.example.eshccheck.utils.connectivity.ConnectivityManager
 import com.example.eshccheck.utils.firebase.NODE_USERS
 import com.example.eshccheck.utils.firebase.REF_DATABASE_ROOT
+import com.example.eshccheck.utils.firebase.REF_STORAGE
 import com.example.eshccheck.utils.firebase.UsersService
 import com.example.eshccheck.utils.listeners.SnapShotListener
+import com.example.eshccheck.utils.showToast
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.ktx.Firebase
 import com.google.firebase.messaging.FirebaseMessaging
+import com.google.firebase.storage.FirebaseStorage
+import com.google.firebase.storage.ktx.storage
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -143,12 +148,16 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
         }
 
         val alarmHandle = AlarmHandle.Base(this)
-        REF_DATABASE_ROOT.child(NODE_USERS)
-            .addValueEventListener(SnapShotListener { dataSnapshot ->
-                if (dataSnapshot.exists()) {
-                    alarmHandle.handle(dataSnapshot)
-                }
-            })
+        try {
+            REF_DATABASE_ROOT.child(NODE_USERS)
+                .addValueEventListener(SnapShotListener { dataSnapshot ->
+                    if (dataSnapshot.exists()) {
+                        alarmHandle.handle(dataSnapshot)
+                    }
+                })
+        } catch (e: Exception) {
+            showToast(this, e.message.toString())
+        }
     }
 
     override fun onResume() {

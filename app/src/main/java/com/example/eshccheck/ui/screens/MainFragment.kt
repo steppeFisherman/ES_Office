@@ -17,11 +17,13 @@ import com.example.eshccheck.ui.MainActivity
 import com.example.eshccheck.ui.adapters.MainFragmentAdapter
 import com.example.eshccheck.ui.model.DataUi
 import com.example.eshccheck.ui.model.MapDomainToUi
+import com.example.eshccheck.utils.LoadImage
 import com.example.eshccheck.utils.SearchService
 import com.example.eshccheck.utils.firebase.NODE_USERS
 import com.example.eshccheck.utils.firebase.REF_DATABASE_ROOT
 import com.example.eshccheck.utils.listeners.SearchViewListener
 import com.example.eshccheck.utils.listeners.SnapShotListener
+import com.example.eshccheck.utils.showToast
 import com.example.eshccheck.utils.snackLong
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -51,8 +53,16 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
         (requireActivity() as? MainActivity)?.setSupportActionBar(binding.fragmentMainToolbar)
 
         mAdapter = MainFragmentAdapter(object : MainFragmentAdapter.Listener {
+
+            override fun chooseUserPhoto(user: DataUi) {
+                val bundle = bundleOf(USER_PHOTO to user)
+                findNavController().navigate(R.id.action_mainFragment_to_userPhotoFragment,
+                    bundle
+                )
+            }
+
             override fun chooseUser(user: DataUi) {
-                val bundle = bundleOf("userDetails" to user)
+                val bundle = bundleOf(USER_DETAILS to user)
                 findNavController().navigate(
                     R.id.action_mainFragment_to_userDetailsFragment,
                     bundle
@@ -64,7 +74,9 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
                 intent.data = Uri.parse("tel:${user.phoneUser}")
                 ContextCompat.startActivity(requireContext(), intent, null)
             }
-        })
+
+
+        }, LoadImage.Base())
 
         binding.rvFragmentMain.adapter = mAdapter
 
@@ -88,12 +100,16 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
             mAdapter.submitList(it)
         }
 
-        REF_DATABASE_ROOT.child(NODE_USERS)
-            .addValueEventListener(SnapShotListener { dataSnapshot ->
-                if (dataSnapshot.exists()) {
-                    vm.fetchAllUsers()
-                }
-            })
+        try {
+            REF_DATABASE_ROOT.child(NODE_USERS)
+                .addValueEventListener(SnapShotListener { dataSnapshot ->
+                    if (dataSnapshot.exists()) {
+                        vm.fetchAllUsers()
+                    }
+                })
+        } catch (e: Exception) {
+            showToast(requireActivity(), e.message.toString())
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -116,5 +132,10 @@ class MainFragment : BaseFragment<FragmentMainBinding>() {
 
     interface PermissionHandle {
         fun check()
+    }
+
+    companion object{
+        const val USER_PHOTO = "userPhoto"
+        const val USER_DETAILS = "userDetails"
     }
 }

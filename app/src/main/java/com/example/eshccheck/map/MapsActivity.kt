@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.example.eshccheck.R
 import com.example.eshccheck.databinding.ActivityMapsBinding
 import com.example.eshccheck.ui.model.DataUi
+import com.example.eshccheck.ui.screens.LocationFragment
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback

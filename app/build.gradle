@@ -47,6 +47,7 @@ android {
 }
 
 dependencies {
+    implementation 'com.google.firebase:firebase-storage-ktx:20.1.0'
     def nav_version = "2.4.2"
     def firebase_version = "20.1.0"
     def room_version = "2.4.2"
@@ -104,6 +105,9 @@ dependencies {
     implementation "com.google.android.gms:play-services-location:21.0.1"
     //Joda-Time
     implementation 'net.danlew:android.joda:2.12.1.1'
+    //Glide
+    implementation 'com.github.bumptech.glide:glide:4.13.0'
+    kapt 'com.github.bumptech.glide:compiler:4.13.0'
 }
 
 kapt {
