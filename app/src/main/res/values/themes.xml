@@ -15,10 +15,10 @@
     </style>
 
     <!-- Splash Theme -->
-    <style name="splashTheme" parent="Theme.EshcCheck">
-        <item name="android:windowBackground">@drawable/splash_image</item>
-        <item name="android:statusBarColor">@color/white</item>
-    </style>
+<!--    <style name="splashTheme" parent="Theme.EshcCheck">-->
+<!--        <item name="android:windowBackground">@drawable/splash_image</item>-->
+<!--        <item name="android:statusBarColor">@color/white</item>-->
+<!--    </style>-->
 
     <!-- ToolBarStyle -->
     <style name="toolBar">

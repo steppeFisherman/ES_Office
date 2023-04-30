@@ -1,7 +1,9 @@
 package com.example.eshccheck.ui
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -25,10 +27,7 @@ import com.example.eshccheck.ui.screens.MainFragment
 import com.example.eshccheck.utils.AlarmHandle
 import com.example.eshccheck.utils.SnackBuilder
 import com.example.eshccheck.utils.connectivity.ConnectivityManager
-import com.example.eshccheck.utils.firebase.NODE_USERS
-import com.example.eshccheck.utils.firebase.REF_DATABASE_ROOT
-import com.example.eshccheck.utils.firebase.REF_STORAGE
-import com.example.eshccheck.utils.firebase.UsersService
+import com.example.eshccheck.utils.firebase.*
 import com.example.eshccheck.utils.listeners.SnapShotListener
 import com.example.eshccheck.utils.showToast
 import com.google.android.gms.tasks.OnCompleteListener
@@ -57,6 +56,7 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
             NavController.OnDestinationChangedListener
     private lateinit var bottomNavigationView: BottomNavigationView
     private lateinit var snack: Snackbar
+    private lateinit var preferences: SharedPreferences
 
     @RequiresApi(Build.VERSION_CODES.M)
     private val requestLocationPermissionsLauncher = registerForActivityResult(
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(R.style.Theme_EshcCheck)
+//        setTheme(R.style.Theme_EshcCheck)
         binding = ActivityMainBinding.inflate(layoutInflater)
         /**
         Changes statusBar text/icons color, when the statusBar background is white or transparent
@@ -90,6 +90,7 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
         snack = snackTopBuilder.buildSnackTopIndefinite(binding.root.rootView)
         setUpFireBase()
         setUpNavController()
+//        checkLottiePlayedAlready()
 //        observe()
 //        usersService.addListener(usersListener)
 //        createUser()
@@ -103,6 +104,7 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
     }
 
     private fun setUpFireBase() {
+        preferences = getSharedPreferences(APP_PREFERENCES, Context.MODE_PRIVATE)
         REF_DATABASE_ROOT = FirebaseDatabase.getInstance().reference
 
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
@@ -130,11 +132,21 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
                     R.id.userDetailsFragment -> {
                         bottomNavigationView.visibility = View.GONE
                     }
+                    R.id.splashFragment -> {
+                        bottomNavigationView.visibility = View.GONE
+                    }
                     R.id.mainFragment -> {
                         bottomNavigationView.visibility = View.VISIBLE
                     }
                 }
             }
+    }
+
+    private fun checkLottiePlayedAlready() {
+        val lottiePlayedAlready = preferences.getBoolean(PREF_BOOLEAN_VALUE, false)
+        if (!lottiePlayedAlready){
+            navControllerMain.navigate(R.id.action_mainFragment_to_splashFragment)
+        }
     }
 
     override fun onStart() {
@@ -173,7 +185,7 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
     override fun onDestroy() {
         super.onDestroy()
         connectivityManager.unregisterConnectionObserver(this)
-    }
+     }
 
     @RequiresApi(Build.VERSION_CODES.M)
     private fun onGotLocationPermissionsResult(grantResults: Map<String, Boolean>) {
@@ -264,5 +276,7 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
 //                }
 //        }
 //    }
+
+
 }
 

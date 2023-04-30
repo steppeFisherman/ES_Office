@@ -3,10 +3,9 @@
     <!--    Set Margin Here -->
     <item
         android:bottom="@dimen/margin_8dp"
-        android:left="@dimen/margin_16dp"
-        android:right="@dimen/margin_16dp"
-        android:top="@dimen/margin_8dp"
-        >
+        android:left="@dimen/margin_0dp"
+        android:right="@dimen/margin_0dp"
+        android:top="300dp">
 
         <!-- Insert your shape here: -->
         <shape
@@ -18,7 +17,7 @@
                 android:bottom="@dimen/size_0"
                 android:left="@dimen/size_20"
                 android:right="@dimen/size_20"
-                android:top="@dimen/size_0" />
+                android:top="290dp" />
         </shape>
     </item>
 </layer-list>
