@@ -12,7 +12,6 @@ import com.example.eshccheck.R
 import com.example.eshccheck.databinding.FragmentSplashBinding
 import com.example.eshccheck.ui.BaseFragment
 import com.example.eshccheck.utils.firebase.APP_PREFERENCES
-import com.example.eshccheck.utils.firebase.PREF_BOOLEAN_VALUE
 
 class SplashFragment : BaseFragment<FragmentSplashBinding>() {
 
@@ -28,19 +27,17 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>() {
         preferences = requireContext().getSharedPreferences(APP_PREFERENCES, Context.MODE_PRIVATE)
 
         binding.ltAnimation.addAnimatorListener(object : Animator.AnimatorListener {
-            override fun onAnimationRepeat(animation: Animator?) {
-            }
 
-            override fun onAnimationEnd(animation: Animator?) {
-//                preferences.edit().putBoolean(PREF_BOOLEAN_VALUE, false).apply()
+            override fun onAnimationStart(animation: Animator) {}
+
+            override fun onAnimationEnd(animation: Animator) {
+                ////                preferences.edit().putBoolean(PREF_BOOLEAN_VALUE, false).apply()
                 findNavController().navigate(R.id.action_splashFragment_to_mainFragment)
             }
 
-            override fun onAnimationCancel(animation: Animator?) {
-            }
+            override fun onAnimationCancel(animation: Animator) {}
 
-            override fun onAnimationStart(animation: Animator?) {
-            }
+            override fun onAnimationRepeat(animation: Animator) {}
         })
     }
 }

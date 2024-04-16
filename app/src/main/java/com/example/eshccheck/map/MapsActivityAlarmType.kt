@@ -1,16 +1,24 @@
 package com.example.eshccheck.map
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.location.Geocoder
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.view.View
+import android.view.inputmethod.InputMethodManager
+import android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.eshccheck.R
 import com.example.eshccheck.data.model.cloudModel.DataCloud
 import com.example.eshccheck.databinding.ActivityMapsAlarmTypeBinding
-import com.example.eshccheck.utils.*
+import com.example.eshccheck.utils.AlarmCommentUpdate
+import com.example.eshccheck.utils.DateTimeFormat
+import com.example.eshccheck.utils.FormatUiPhoneNumber
+import com.example.eshccheck.utils.TextWatcher
 import com.example.eshccheck.utils.firebase.NODE_USERS
 import com.example.eshccheck.utils.firebase.REF_DATABASE_ROOT
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -20,7 +28,7 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
-import java.util.*
+import java.util.Locale
 
 class MapsActivityAlarmType : AppCompatActivity(), OnMapReadyCallback,
     GoogleMap.OnMarkerClickListener {
@@ -32,6 +40,7 @@ class MapsActivityAlarmType : AppCompatActivity(), OnMapReadyCallback,
     private lateinit var player: MediaPlayer
     private val commentHandle = AlarmCommentUpdate.Base(DateTimeFormat.Base())
     private val formatUiPhoneNumber = FormatUiPhoneNumber.ToUi()
+    private var isAlreadySaved = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +52,17 @@ class MapsActivityAlarmType : AppCompatActivity(), OnMapReadyCallback,
             .isAppearanceLightStatusBars = true
         binding = ActivityMapsAlarmTypeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val callback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (isAlreadySaved) {
+                    finish()
+                } else {
+                    showDialog(binding)
+                }
+            }
+        }
+        onBackPressedDispatcher.addCallback(this, callback)
 
         player = MediaPlayer.create(this, R.raw.alarm)
         player.start()
@@ -102,7 +122,7 @@ class MapsActivityAlarmType : AppCompatActivity(), OnMapReadyCallback,
 
     private fun placeMarkerOnMap(currentLatLong: LatLng) {
         val locationAddress = geoCoder
-            .getFromLocation(currentLatLong.latitude, currentLatLong.longitude, 2)
+            .getFromLocation(currentLatLong.latitude, currentLatLong.longitude, 2) ?: emptyList()
 
         if (locationAddress.isNotEmpty() && locationAddress.size > 1) {
             val address = locationAddress[1].getAddressLine(0)
@@ -117,33 +137,28 @@ class MapsActivityAlarmType : AppCompatActivity(), OnMapReadyCallback,
     private fun saveComment(comment: String) {
         commentHandle.update(comment = comment) { mapToUpdate ->
             REF_DATABASE_ROOT.child(NODE_USERS).child(user.id).updateChildren(mapToUpdate)
-            super.onBackPressed()
+            isAlreadySaved = true
+            onBackPressedDispatcher.onBackPressed()
         }
     }
 
-    override fun onBackPressed() {
-        if (binding.editTextComment.text?.isBlank() == true) {
-            AlertDialog.Builder(this)
-                .setTitle(getString(R.string.comments_not_added))
-                .setMessage(getString(R.string.add))
-                .setPositiveButton(R.string.yes) { _, _ ->
-                    binding.editTextComment.requestFocus()
-                }
-                .create()
-                .show()
-        } else if (binding.btnSaveComments.isEnabled) {
-            AlertDialog.Builder(this)
-                .setTitle(getString(R.string.comments_not_saved))
-                .setMessage(getString(R.string.save))
-                .setPositiveButton(R.string.yes) { _, _ ->
-                    saveComment(comment = binding.editTextComment.text.toString())
-                }
-                .setNegativeButton(R.string.no) { _, _ ->
-                    binding.editTextComment.append("")
-                }
-                .create()
-                .show()
-        }
+    private fun showDialog(binding: ActivityMapsAlarmTypeBinding) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.alert_not_cancelled))
+            .setMessage(getString(R.string.add_comment))
+            .setPositiveButton(R.string.yes) { _, _ ->
+                binding.editTextComment.requestFocus()
+                showKeyBoard(view = binding.root.rootView)
+            }
+            .create()
+            .show()
+    }
+
+    private fun showKeyBoard(view: View) {
+        (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(
+            view,
+            SHOW_IMPLICIT
+        )
     }
 }
 

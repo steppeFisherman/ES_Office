@@ -15,7 +15,6 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        Firebase.database.setPersistenceEnabled(true)
-        Firebase.storage
+        Firebase.database.setPersistenceEnabled(false)
     }
 }

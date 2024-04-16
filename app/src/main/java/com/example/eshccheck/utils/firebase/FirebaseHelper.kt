@@ -6,7 +6,7 @@ import com.google.firebase.storage.FirebaseStorage
 lateinit var REF_DATABASE_ROOT: DatabaseReference
 lateinit var REF_STORAGE: FirebaseStorage
 
-const val NODE_USERS = "users"
+const val NODE_USERS = "members"
 const val CHILD_ID = "id"
 const val CHILD_ID_CACHE = "idCache"
 const val CHILD_FULL_NAME = "fullName"

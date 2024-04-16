@@ -10,6 +10,7 @@ import com.example.eshccheck.data.room.AppRoomDatabase
 import com.example.eshccheck.domain.Repository
 import com.example.eshccheck.ui.model.MapDomainToUi
 import com.example.eshccheck.utils.SnackBuilder
+import com.example.eshccheck.utils.connectivity.NetworkProvider
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -20,10 +21,10 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 class DataModule {
-
     @Provides
     @Singleton
-    fun provideSnackBuilder(): SnackBuilder = SnackBuilder.Base()
+    fun provideNetworkProvider(@ApplicationContext context: Context) =
+        NetworkProvider(context)
 
     @Provides
     @Singleton

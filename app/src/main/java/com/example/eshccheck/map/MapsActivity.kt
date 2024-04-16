@@ -8,7 +8,6 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.example.eshccheck.R
 import com.example.eshccheck.databinding.ActivityMapsBinding
 import com.example.eshccheck.ui.model.DataUi
-import com.example.eshccheck.ui.screens.LocationFragment
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -68,7 +67,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarker
 
     private fun placeMarkerOnMap(currentLatLong: LatLng) {
         val locationAddress = geoCoder
-            .getFromLocation(currentLatLong.latitude, currentLatLong.longitude, 2)
+            .getFromLocation(currentLatLong.latitude, currentLatLong.longitude, 2)?: emptyList()
 
         if (locationAddress.isNotEmpty() && locationAddress.size > 1) {
             val address = locationAddress[1].getAddressLine(0)

@@ -6,17 +6,16 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
@@ -26,18 +25,19 @@ import com.example.eshccheck.ui.app.App
 import com.example.eshccheck.ui.screens.MainFragment
 import com.example.eshccheck.utils.AlarmHandle
 import com.example.eshccheck.utils.SnackBuilder
-import com.example.eshccheck.utils.connectivity.ConnectivityManager
-import com.example.eshccheck.utils.firebase.*
+import com.example.eshccheck.utils.connectivity.NetworkProvider
+import com.example.eshccheck.utils.firebase.APP_PREFERENCES
+import com.example.eshccheck.utils.firebase.NODE_USERS
+import com.example.eshccheck.utils.firebase.PREF_BOOLEAN_VALUE
+import com.example.eshccheck.utils.firebase.REF_DATABASE_ROOT
+import com.example.eshccheck.utils.firebase.UsersService
 import com.example.eshccheck.utils.listeners.SnapShotListener
 import com.example.eshccheck.utils.showToast
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.ktx.Firebase
 import com.google.firebase.messaging.FirebaseMessaging
-import com.google.firebase.storage.FirebaseStorage
-import com.google.firebase.storage.ktx.storage
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -45,10 +45,9 @@ import javax.inject.Inject
 class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
 
     @Inject
-    lateinit var connectivityManager: ConnectivityManager
+    lateinit var networkProvider: NetworkProvider
 
-    @Inject
-    lateinit var snackTopBuilder: SnackBuilder
+    private var snackBuilder = SnackBuilder.SnackIndefiniteFadeMode()
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var navControllerMain: NavController
@@ -56,9 +55,9 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
             NavController.OnDestinationChangedListener
     private lateinit var bottomNavigationView: BottomNavigationView
     private lateinit var snack: Snackbar
+    private lateinit var observer: Observer<Boolean>
     private lateinit var preferences: SharedPreferences
 
-    @RequiresApi(Build.VERSION_CODES.M)
     private val requestLocationPermissionsLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),   // contract for requesting more than 1 permission
         ::onGotLocationPermissionsResult
@@ -68,7 +67,6 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
         get() = (applicationContext as App).usersService
     private val mapDataCloud = mutableMapOf<String, Any>()
 
-    @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 //        setTheme(R.style.Theme_EshcCheck)
@@ -80,6 +78,7 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
         WindowInsetsControllerCompat(window, window.decorView)
             .isAppearanceLightStatusBars = true
         setContentView(binding.root)
+
         requestLocationPermissionsLauncher.launch(
             arrayOf(
                 Manifest.permission.ACCESS_FINE_LOCATION,
@@ -87,7 +86,10 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
             )
         )
 
-        snack = snackTopBuilder.buildSnackTopIndefinite(binding.root.rootView)
+        snack = snackBuilder.snackBarWithPadding(
+            binding.root.rootView,
+            R.string.check_internet_connection
+        )
         setUpFireBase()
         setUpNavController()
 //        checkLottiePlayedAlready()
@@ -132,9 +134,11 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
                     R.id.userDetailsFragment -> {
                         bottomNavigationView.visibility = View.GONE
                     }
+
                     R.id.splashFragment -> {
                         bottomNavigationView.visibility = View.GONE
                     }
+
                     R.id.mainFragment -> {
                         bottomNavigationView.visibility = View.VISIBLE
                     }
@@ -144,20 +148,21 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
 
     private fun checkLottiePlayedAlready() {
         val lottiePlayedAlready = preferences.getBoolean(PREF_BOOLEAN_VALUE, false)
-        if (!lottiePlayedAlready){
+        if (!lottiePlayedAlready) {
             navControllerMain.navigate(R.id.action_mainFragment_to_splashFragment)
         }
     }
 
     override fun onStart() {
         super.onStart()
-        connectivityManager.registerConnectionObserver(this)
-        checkNetworks(connectivityManager) { isNetWorkAvailable ->
-            when (isNetWorkAvailable) {
-                false -> snack.show()
-                true -> snack.dismiss()
+        observer = Observer { isConnected ->
+            if (isConnected) {
+                snack.dismiss()
+            } else {
+                snack.show()
             }
         }
+        networkProvider.liveData.observe(this, observer)
 
         val alarmHandle = AlarmHandle.Base(this)
         try {
@@ -182,12 +187,6 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
         navControllerMain.removeOnDestinationChangedListener(destinationChangedListener)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        connectivityManager.unregisterConnectionObserver(this)
-     }
-
-    @RequiresApi(Build.VERSION_CODES.M)
     private fun onGotLocationPermissionsResult(grantResults: Map<String, Boolean>) {
         if (grantResults.entries.all { it.value }) {
 //            onLocationPermissionsGranted()
@@ -229,7 +228,6 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
             .show()
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
     override fun check() {
         requestLocationPermissionsLauncher.launch(
             arrayOf(
@@ -238,19 +236,6 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
             )
         )
     }
-
-    private fun checkNetworks(
-        connectivityManager: ConnectivityManager,
-        connected: (Boolean) -> Unit
-    ): Boolean {
-        var isNetWorkAvailable = true
-        connectivityManager.isNetworkAvailable.observe(this) {
-            isNetWorkAvailable = it
-            connected(isNetWorkAvailable)
-        }
-        return isNetWorkAvailable
-    }
-
 
 //    val usersListener: UsersListener = {
 //        it.forEach { dataCloud ->
@@ -276,7 +261,5 @@ class MainActivity : AppCompatActivity(), MainFragment.PermissionHandle {
 //                }
 //        }
 //    }
-
-
 }
 

@@ -34,8 +34,10 @@
     <string name="comments">Комментарий</string>
     <string name="comments_template">Комментарий: %s</string>
     <string name="save">Сохранить</string>
+    <string name="add_comment">Добавить комментарий?</string>
     <string name="sound_off">выключить звук</string>
     <string name="comments_not_added">Вы не добавили комментарий</string>
+    <string name="alert_not_cancelled">Вы не сбросили тревогу и не добавили комментарий</string>
     <string name="comments_not_saved">Вы не сохранили комментарий</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>

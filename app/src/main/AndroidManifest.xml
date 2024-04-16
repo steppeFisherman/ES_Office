@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.example.eshccheck">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -9,7 +8,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:name=".ui.app.App"
+        android:name="com.example.eshccheck.ui.app.App"
         android:allowBackup="true"
         android:icon="@drawable/ic_elite_logo"
         android:label="@string/app_name"
@@ -33,7 +32,7 @@
             android:resource="@color/deep_sky_blue" />
 
         <activity
-            android:name=".ui.MainActivity"
+            android:name="com.example.eshccheck.ui.MainActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity">
@@ -45,17 +44,17 @@
         </activity>
 
         <activity
-            android:name=".map.MapsActivity"
+            android:name="com.example.eshccheck.map.MapsActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".map.MapsActivityAlarmType"
+            android:name="com.example.eshccheck.map.MapsActivityAlarmType"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
 
         <service
-            android:name=".service.MyFirebaseMessagingService"
+            android:name="com.example.eshccheck.service.MyFirebaseMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
