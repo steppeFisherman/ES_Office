@@ -115,7 +115,7 @@ class MapsActivityAlarmType : AppCompatActivity(), OnMapReadyCallback,
         mMap.uiSettings.isZoomControlsEnabled = true
         mMap.setOnMarkerClickListener(this)
 
-        val currentLatLong = LatLng(user.latitude.toDouble(), user.longitude.toDouble())
+        val currentLatLong = LatLng(user.latitude, user.longitude)
         placeMarkerOnMap(currentLatLong)
         mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLong, 18f))
     }

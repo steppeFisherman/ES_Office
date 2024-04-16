@@ -9,7 +9,6 @@ import com.example.eshccheck.data.room.AppRoomDao
 import com.example.eshccheck.data.room.AppRoomDatabase
 import com.example.eshccheck.domain.Repository
 import com.example.eshccheck.ui.model.MapDomainToUi
-import com.example.eshccheck.utils.SnackBuilder
 import com.example.eshccheck.utils.connectivity.NetworkProvider
 import dagger.Module
 import dagger.Provides
